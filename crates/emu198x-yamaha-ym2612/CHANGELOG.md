@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-30
+
+### Changed
+
+- Released from its own repository, [emu198x/yamaha-ym2612](https://github.com/emu198x/yamaha-ym2612), with its history. No change to the code.
+
+## [0.1.0]
+
 ### Added
 
 - The YM2612 and YM3438, stepped one internal clock at a time through the chip's 24-slot pipeline. Twelve oracle scripts on both variants match Nuked-OPN2's output pins clock for clock.
