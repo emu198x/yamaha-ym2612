@@ -415,6 +415,17 @@ impl Ym2612 {
         }
     }
 
+    /// Run `ticks` input clocks at once, as that many calls to
+    /// [`tick`](Self::tick) would. A board can let the chip fall behind this
+    /// way between port accesses.
+    pub fn run(&mut self, ticks: u32) {
+        let ticks = ticks + u32::from(self.prescaler);
+        for _ in 0..ticks / u32::from(PRESCALER) {
+            self.clock();
+        }
+        self.prescaler = (ticks % u32::from(PRESCALER)) as u8;
+    }
+
     /// Write `data` to port `port` (A1 and A0). Ports 0 and 2 take a
     /// register address for part I and part II; ports 1 and 3 take the data.
     /// The chip samples the write on its next internal clock.

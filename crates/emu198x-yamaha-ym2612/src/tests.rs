@@ -172,3 +172,31 @@ fn the_test_pin_marks_the_last_slot_when_enabled() {
     }
     assert_eq!(high, vec![23, 23]);
 }
+
+/// Running clocks in batches, stopped anywhere, lands on the same state and
+/// the same samples as ticking through them.
+#[test]
+fn running_clocks_matches_ticking_them() {
+    let mut ticked = sine(Variant::Ym2612);
+    reg(&mut ticked, 0, 0x27, 0x0F);
+    ticked.tick();
+    let mut ran = ticked.clone();
+    for step in 0..2000u32 {
+        let ticks = step * 7 % 331;
+        ran.run(ticks);
+        for _ in 0..ticks {
+            ticked.tick();
+        }
+        for chip in [&mut ticked, &mut ran] {
+            chip.write((step % 4) as u8, step as u8);
+        }
+        assert_eq!(ticked.read(0), ran.read(0));
+        assert_eq!(ticked.irq(), ran.irq());
+        assert_eq!((ticked.mol, ticked.mor), (ran.mol, ran.mor));
+    }
+    assert_eq!(ticked.take_samples(), ran.take_samples());
+    assert_eq!(
+        postcard::to_allocvec(&ticked).expect("encode"),
+        postcard::to_allocvec(&ran).expect("encode")
+    );
+}
