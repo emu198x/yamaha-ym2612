@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2](https://github.com/emu198x/yamaha-ym2612/compare/emu198x-yamaha-ym2612-v0.1.1...emu198x-yamaha-ym2612-v0.1.2) - 2026-12-28
+
+### Added
+
+- let a board run the chip's clocks in batches
+
 ## [0.1.1] - 2026-11-30
 
 ### Changed
